@@ -15,7 +15,6 @@ func setPrompt(prompt: String) -> void:
 	
 #sets the array of correct indexs
 func setCorrectIndexs(CorrectIndexs: Array) -> void:
-	print("here")
 	self.correctIndexs = CorrectIndexs
 	
 #sets the set of potental responces to the question
