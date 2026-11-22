@@ -3,25 +3,13 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var questions = QuestionDataStructure.new()
-	loadQuestions("user://quesions.txt",questions)
-
+	loadQuestions("user://questions.txt",questions)
+	var tests = QuestionTests.new()
+	tests.run(questions)
 
 # imports questions from file path
 func loadQuestions(file_path: String,Questions: QuestionDataStructure) -> void:
-	if FileAccess.file_exists(file_path):
-		var file = FileAccess.open(file_path, FileAccess.READ);
-		if file:
-			var nextQ
-			var text = file.get_as_text().rsplit("\n",true)
-			#handles each question
-			for i in text.size()-1:
-				nextQ = Question.new()
-				nextQ.setQuestion(text[i])
-				Questions.addQuestion(nextQ)
-			file.close()
-	else:
-		print("File does not exist: ", file_path)
-
+	Questions.loadQuestions(file_path)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
