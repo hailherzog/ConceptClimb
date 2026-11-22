@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bt1flvte10583"]
+
+[ext_resource type="Script" uid="uid://dd4h2h5gmb4ne" path="res://wizards_3.gd" id="1_aimai"]
+[ext_resource type="Texture2D" uid="uid://dbxskxphsp076" path="res://culdren.png" id="2_uk03x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mx2mr"]
+bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e428o"]
+bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[node name="Wizards3" type="Control" unique_id=547734160]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aimai")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941482773]
+position = Vector2(472.375, 1141.75)
+scale = Vector2(1.4709302, 1.412069)
+texture = ExtResource("2_uk03x")
+
+[node name="Label" type="Label" parent="." unique_id=106705675]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.5
+offset_right = 190.5
+offset_bottom = 123.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 75
+text = "QUESTION"
+
+[node name="TopLeft" type="Button" parent="." unique_id=733299671]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -65.5
+offset_right = 160.0
+offset_bottom = 65.5
+grow_vertical = 2
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_mx2mr")
+text = "  RIGHT  "
+
+[node name="TopRight" type="Button" parent="." unique_id=1889875524]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -155.0
+offset_top = -65.5
+offset_bottom = 65.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_mx2mr")
+text = "WRONG"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=2074061469]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 1322.0
+offset_right = 984.0
+offset_bottom = 1457.0
+theme_override_constants/separation = 500
+
+[node name="BottomRight" type="Button" parent="." unique_id=1406130551]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -135.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_mx2mr")
+text = "WRONG"
+
+[node name="BottomLeft" type="Button" parent="." unique_id=801511590]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -135.0
+offset_right = 155.0
+grow_vertical = 0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_mx2mr")
+text = "WRONG"
+
+[node name="buttonQuit" type="Button" parent="." unique_id=712386219]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_e428o")
+text = "X"
+
+[connection signal="pressed" from="TopLeft" to="." method="_on_top_left_pressed"]
+[connection signal="pressed" from="TopRight" to="." method="_on_top_right_pressed"]
+[connection signal="pressed" from="BottomRight" to="." method="_on_bottom_right_pressed"]
+[connection signal="pressed" from="BottomLeft" to="." method="_on_bottom_left_pressed"]
+[connection signal="pressed" from="buttonQuit" to="." method="_on_button_quit_pressed"]

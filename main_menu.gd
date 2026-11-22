@@ -27,15 +27,19 @@ func _on_button_12_boss_3_pressed() -> void:
 	pass # third boss button
 
 func _on_button_10_pressed() -> void:
-	print("top squid")
+	GameState.selected_button = "button3"
+	get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # top squid button
 	
 func _on_button_9_pressed() -> void:
-	print("top wizard")
+	GameState.selected_button = "button3"
+	get_tree().change_scene_to_file("res://wizard_interlude.tscn")
 	pass # top wizard button
 	
 func _on_button_11_pressed() -> void:
-	print("top match")
+	GameState.selected_button = "button3"
+	get_tree().change_scene_to_file("res://matching_interlude.tscn")
+	
 	pass # top match button
 
 func _on_button_8_boss_2_pressed() -> void:
@@ -43,15 +47,18 @@ func _on_button_8_boss_2_pressed() -> void:
 	pass # second boss button
 	
 func _on_button_7_pressed() -> void:
-	print("mid squid")
+	GameState.selected_button = "button2"
+	get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # middle squid button
 	
 func _on_button_6_pressed() -> void:
-	print("mid wizard")
+	GameState.selected_button = "button2"
+	get_tree().change_scene_to_file("res://wizard_interlude.tscn")
 	pass # middle wizard button
 	
 func _on_button_5_pressed() -> void:
-	print("mid match")
+	GameState.selected_button = "button2"
+	get_tree().change_scene_to_file("res://matching_interlude.tscn")
 	pass # middle match button
 
 func _on_button_4_boss_1_pressed() -> void:
@@ -59,19 +66,24 @@ func _on_button_4_boss_1_pressed() -> void:
 	pass # first boss button
 
 func _on_button_2_pressed() -> void:
-	print("bottom squid")
+	GameState.selected_button = "button1"
+	get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # bottom squid button
 	
 func _on_button_1_bottom_pressed() -> void:
-	get_tree().change_scene_to_file("res://wizards.tscn")
-	print("bottom wizard")
+	GameState.selected_button = "button1"
+	get_tree().change_scene_to_file("res://wizard_interlude.tscn")
 	pass # bottom wizard button
 
 func _on_button_3_pressed() -> void:
-	print("bottom match")
+	GameState.selected_button = "button1"
+	get_tree().change_scene_to_file("res://matching_interlude.tscn")
 	pass # bottom match button
 
-
 func _on_button_quit_pressed() -> void:
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://start_menu.tscn")
+	pass # Replace with function body.
+
+func _on_study_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://study_scene.tscn")
 	pass # Replace with function body.
