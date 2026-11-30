@@ -2,10 +2,14 @@ extends Control
 
 var first
 var second
+var questions = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	for i in range(0,3):
+		questions[i] = QuestionDataStructureGlobal.getQuestion()
+	
+		
 
 
 func _on_button_quit_pressed() -> void:

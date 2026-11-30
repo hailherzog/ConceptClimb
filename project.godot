@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+QuestionDataStructureGlobal="*uid://byqiffreb3e7f"
 GameState="*uid://w2jbqdy535i8"
 
 [display]
