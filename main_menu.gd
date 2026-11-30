@@ -2,8 +2,24 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+<<<<<<< HEAD
+	var questions = QuestionDataStructure.new()
+	#loadQuestions("user://questions.txt",questions)
+	#var tests = QuestionTests.new()
+	#tests.run(questions)
+
+# imports questions from file path
+func loadQuestions(file_path: String,Questions: QuestionDataStructure) -> void:
+	Questions.loadQuestions(file_path)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta: float) -> void:
+	#pass
+
+=======
 	#loads the questions in from the file 
 	QuestionDataStructureGlobal.loadQuestions("user://questions.txt")
+>>>>>>> 2e82541b4b1f570ded543ed29b9d28cb6a17421c
 
 
 	#get_tree().change_scene_to_file(path to scene)
@@ -74,5 +90,5 @@ func _on_button_quit_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_study_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://study_scene.tscn")
+	get_tree().change_scene_to_file("res://studyinterlude.tscn")
 	pass # Replace with function body.
