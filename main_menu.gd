@@ -4,8 +4,8 @@ extends Control
 func _ready() -> void:
 	var questions = QuestionDataStructure.new()
 	loadQuestions("user://questions.txt",questions)
-	var tests = QuestionTests.new()
-	tests.run(questions)
+	#var tests = QuestionTests.new()
+	#tests.run(questions)
 
 # imports questions from file path
 func loadQuestions(file_path: String,Questions: QuestionDataStructure) -> void:

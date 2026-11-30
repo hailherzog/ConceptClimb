@@ -20,10 +20,11 @@ shadow_offset = Vector2(0, 3)
 script = ExtResource("1_p6pwp")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1095183385]
+position = Vector2(-3, 167)
 script = ExtResource("1_0mi87")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2131857593]
-position = Vector2(498, 955)
+position = Vector2(501, 734)
 shape = SubResource("RectangleShape2D_xw5fr")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=673379005]
@@ -45,4 +46,28 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_pe1ms")
 text = "X"
 
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2128207332]
+offset_left = 37.0
+offset_top = 1320.0
+offset_right = 995.0
+offset_bottom = 1467.0
+theme_override_constants/separation = 300
+
+[node name="buttonsubmit" type="Button" parent="HBoxContainer" unique_id=1086153841]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_pe1ms")
+text = "         Submit         "
+
+[node name="buttonnext" type="Button" parent="HBoxContainer" unique_id=1368019267]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_pe1ms")
+text = " Next Question "
+
 [connection signal="pressed" from="buttonQuit" to="." method="_on_button_quit_pressed"]
+[connection signal="pressed" from="HBoxContainer/buttonsubmit" to="." method="_on_buttonsubmit_pressed"]
