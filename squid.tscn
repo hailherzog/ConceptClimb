@@ -47,7 +47,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_pe1ms")
 text = "X"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2128207332]
-offset_left = 37.0
+offset_left = 381.0
 offset_top = 1320.0
 offset_right = 995.0
 offset_bottom = 1467.0
@@ -61,13 +61,13 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_pe1ms")
 text = "         Submit         "
 
-[node name="buttonnext" type="Button" parent="HBoxContainer" unique_id=1368019267]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 2
-theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_pe1ms")
-text = " Next Question "
+[node name="Label" type="Label" parent="." unique_id=2124250996]
+offset_left = 237.0
+offset_top = 140.0
+offset_right = 832.0
+offset_bottom = 277.0
+theme_override_font_sizes/font_size = 100
+text = "QUESTION"
 
 [connection signal="pressed" from="buttonQuit" to="." method="_on_button_quit_pressed"]
 [connection signal="pressed" from="HBoxContainer/buttonsubmit" to="." method="_on_buttonsubmit_pressed"]
