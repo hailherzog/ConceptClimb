@@ -34,7 +34,7 @@ func _on_button_quit_pressed() -> void:
 		"button1":
 			get_tree().change_scene_to_file("res://squid.tscn")
 		"button2":
-			get_tree().change_scene_to_file("res://sqiuid.tscn")
+			get_tree().change_scene_to_file("res://squid.tscn")
 		"button3":
 			get_tree().change_scene_to_file("res://squid.tscn")
 	pass # Replace with function body.
