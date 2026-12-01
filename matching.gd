@@ -11,13 +11,13 @@ func _ready() -> void:
 	promptbuttons = [$"VBoxContainer/Question 1",$"VBoxContainer/Question 2",$"VBoxContainer/Question 3",$"VBoxContainer/Question 4"]
 	answerbuttons = [$"VBoxContainer2/Answer 1",$"VBoxContainer2/Answer 2",$"VBoxContainer2/Answer 3",$"VBoxContainer2/Answer 4"]
 
-	var answerSlots = range(0,3)
+	var answerSlots = range(0,4)
 	#select and apply questions
 	for i in range(0,4):
 		questions.append(QuestionDataStructureGlobal.getQuestion())
 		var prompt = questions[i].prompt
 		var answer = questions[i].responces[questions[i].correctIndexs[1]]	
-		mappings.assign({prompt:answer})
+		mappings.set(prompt,answer)
 		#set button text
 		promptbuttons[i].text = prompt
 		
