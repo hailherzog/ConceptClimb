@@ -25,7 +25,6 @@ func _ready() -> void:
 		var answerLocation = answerSlots.pick_random()
 		answerSlots.erase(answerLocation)
 		answerbuttons[answerLocation].text = answer
-	print()
 
 
 func _on_button_quit_pressed() -> void:
