@@ -52,7 +52,7 @@ func loadQuestions(file_path):
 			#handles each question
 			nextQ = Question.new()
 			nextQ.setQuestion(text[i])
-			addQuestion(nextQ,units[unitIndex] if unitIndex!= -1 else null)
+			# addQuestion(nextQ,units[unitIndex] if unitIndex!= -1 else null)
 			# GETS ERROR: Invalid type in function 'addQuestion' in base 'Node (QuestionDataStructure)'. Cannot convert argument 2 from Nil to Array.
-			# addQuestion(nextQ,units)
+			addQuestion(nextQ,units)
 		file.close()
