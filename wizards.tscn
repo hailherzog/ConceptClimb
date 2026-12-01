@@ -37,7 +37,7 @@ position = Vector2(472.375, 1141.75)
 scale = Vector2(1.4709302, 1.412069)
 texture = ExtResource("2_e428o")
 
-[node name="Label" type="Label" parent="." unique_id=106705675]
+[node name="AskingQuestion" type="Label" parent="." unique_id=106705675]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
