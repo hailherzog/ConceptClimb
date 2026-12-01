@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://xatfhd4n678e"]
+
+[ext_resource type="Texture2D" uid="uid://unjn0mexb5l8" path="res://characher.png" id="1_bhtn8"]
+[ext_resource type="Script" uid="uid://c17g4kdcnsgjt" path="res://boss_fight.gd" id="1_n65jo"]
+[ext_resource type="Texture2D" uid="uid://clvu1wh6vc1sg" path="res://zombie.png" id="2_n65jo"]
+[ext_resource type="Texture2D" uid="uid://b8y5w6lgpfp7u" path="res://fireball.png" id="4_nq0y5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nq0y5"]
+bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47mo0"]
+bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[node name="Control" type="Control" unique_id=1642284749]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n65jo")
+
+[node name="background" type="ColorRect" parent="." unique_id=171417043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.70980394, 0.654902, 0.81960785, 1)
+
+[node name="charhp" type="ProgressBar" parent="." unique_id=76325849]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 932.0
+offset_right = 288.0
+offset_bottom = 965.0
+value = 100.0
+
+[node name="zombiehp" type="ProgressBar" parent="." unique_id=1836260615]
+layout_mode = 0
+offset_left = 711.0
+offset_top = 930.0
+offset_right = 959.0
+offset_bottom = 963.0
+value = 100.0
+
+[node name="character" type="Sprite2D" parent="." unique_id=1778104699]
+position = Vector2(139, 712)
+texture = ExtResource("1_bhtn8")
+
+[node name="zombie" type="Sprite2D" parent="." unique_id=959368295]
+position = Vector2(792, 698)
+scale = Vector2(0.3080189, 0.27354655)
+texture = ExtResource("2_n65jo")
+flip_h = true
+
+[node name="Attack" type="Button" parent="." unique_id=963373591]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 424.0
+offset_right = 213.0
+offset_bottom = 479.0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_nq0y5")
+text = "Attack"
+
+[node name="buttonQuit" type="Button" parent="." unique_id=1871801244]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 933.0
+offset_top = 12.0
+offset_right = 983.0
+offset_bottom = 67.0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_47mo0")
+text = "X"
+
+[node name="fireball" type="Sprite2D" parent="." unique_id=1694618795]
+visible = false
+position = Vector2(133.99994, 684)
+scale = Vector2(0.09208333, 0.08416672)
+texture = ExtResource("4_nq0y5")
+
+[connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="buttonQuit" to="." method="_on_button_quit_pressed"]

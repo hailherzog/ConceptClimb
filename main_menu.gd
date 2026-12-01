@@ -51,7 +51,7 @@ func _on_button_5_pressed() -> void:
 	pass # middle match button
 
 func _on_button_4_boss_1_pressed() -> void:
-	print("boss 1 ")
+	get_tree().change_scene_to_file("res://boss_fight.tscn")
 	pass # first boss button
 
 func _on_button_2_pressed() -> void:
