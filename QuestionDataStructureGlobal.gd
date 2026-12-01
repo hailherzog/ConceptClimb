@@ -17,6 +17,9 @@ static func addQuestion(question: Question,unit: Array = []) ->void:
 
 #gets a random question unless one is specified	
 static func getQuestion(unit: int=-1,i: int=-1) -> Question:
+	if unit >=units.size():
+		print("unit count less than expected so random question selected")
+		return questions.pick_random() if i==-1 else questions[i]
 	if unit ==-1:
 		return questions.pick_random() if i==-1 else units.pick_random()[i]
 	return units[unit].pick_random() if i==-1 else units[unit][i]
