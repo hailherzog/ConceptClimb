@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cu83uc2gopqbb"]
 
-[ext_resource type="Script" uid="uid://dgw1nn8glyhvo" path="res://squid_interlude.gd" id="1_x62cx"]
+[ext_resource type="Script" uid="uid://d4l0tjvrdota4" path="res://studyinterlude.gd" id="1_x62cx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxb3o"]
 bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
@@ -67,4 +67,3 @@ text = "     Quiz     "
 
 [connection signal="pressed" from="HBoxContainer/buttonMenu" to="." method="_on_button_menu_pressed"]
 [connection signal="pressed" from="HBoxContainer/buttonQuit" to="." method="_on_button_quit_pressed"]
-[connection signal="pressed" from="HBoxContainer/buttonQiz" to="." method="_on_button_qiz_pressed"]
