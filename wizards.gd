@@ -1,19 +1,20 @@
 extends Control
 var ele_color : Color = Color.WEB_GREEN
-var quest = QuestionDataStructure.new()
+var quest: Array = [] 
 @onready var AskingQuestion: Label = $AskingQuestion
 @onready var firstAns: Button = $TopRight
 @onready var secAns: Button = $TopLeft
 @onready var thirdAns: Button = $BottomRight
 @onready var fourthAns: Button = $BottomLeft
-var buttonPressed = null
 var CurrentQuestion: Question
 var currentIndex = null 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_draw()
-	quest.loadQuestions("res://test1.txt")
+	for question in QuestionDataStructureGlobal.questions:
+		quest.append(question)
+		print(question)
 	set_question()
 	pass # Replace with function body.
 
@@ -24,13 +25,13 @@ func _process(delta: float) -> void:
 func set_question() -> void: 
 	if currentIndex == null: 
 		currentIndex = 0
-		CurrentQuestion = quest.questions[currentIndex]
+		CurrentQuestion = quest[currentIndex]
 	else :
 		currentIndex += 1
-		if currentIndex == quest.questions.size() - 1: 
+		if currentIndex == quest.size() - 1: 
 			get_tree().change_scene_to_file("res://main_menu.tscn")
 			return
-		CurrentQuestion = quest.questions[currentIndex]
+		CurrentQuestion = quest[currentIndex]
 	AskingQuestion.text = CurrentQuestion.prompt
 	var resp = CurrentQuestion.responces
 	firstAns.text = resp[0]
