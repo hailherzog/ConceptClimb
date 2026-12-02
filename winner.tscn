@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bwguw73lpjnb7"]
+
+[ext_resource type="Script" uid="uid://d0gqepva2xugs" path="res://control.gd" id="1_ajgwe"]
+
+[node name="Control" type="Control" unique_id=1322331996]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ajgwe")
+
+[node name="Label" type="Label" parent="." unique_id=17572792]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 209.0
+offset_right = 937.0
+offset_bottom = 571.0
+theme_override_font_sizes/font_size = 93
+text = "Congrats! You won!"
+
+[node name="Button" type="Button" parent="." unique_id=979522975]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 485.0
+offset_right = 608.0
+offset_bottom = 562.0
+text = "Back to Main Menu"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

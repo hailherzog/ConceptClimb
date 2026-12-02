@@ -28,7 +28,7 @@ func set_question() -> void:
 	else :
 		currentIndex += 1
 		if currentIndex == quest.questions.size() - 1: 
-			get_tree().change_scene_to_file("res://main_menu.tscn")
+			get_tree().change_scene_to_file("res://winner.tscn")
 			return
 		CurrentQuestion = quest.questions[currentIndex]
 	AskingQuestion.text = CurrentQuestion.prompt
