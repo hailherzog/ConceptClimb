@@ -52,5 +52,6 @@ static func loadQuestions(file_path):
 			#handles each question
 			nextQ = Question.new()
 			nextQ.setQuestion(text[i])
-			addQuestion(nextQ,units[unitIndex] if unitIndex!= -1 else null)
+			# addQuestion(nextQ,units[unitIndex] if unitIndex!= -1 else null)
+			addQuestion(nextQ,units)
 		file.close()

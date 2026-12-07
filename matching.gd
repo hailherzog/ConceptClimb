@@ -14,9 +14,11 @@ func _ready() -> void:
 	var answerSlots = range(0,4)
 	#select and apply questions
 	for i in range(0,4):
-		questions.append(QuestionDataStructureGlobal.getQuestion(0))
+		# ABBY'S CHANGED LINE
+		# questions.append(QuestionDataStructureGlobal.getQuestion(0))
+		questions.append(QuestionDataStructureGlobal.questions[i])
 		var prompt = questions[i].prompt
-		var answer = questions[i].responces[questions[i].correctIndexs[0]]	
+		var answer = questions[i].responces[questions[i].correctIndexs[0]]
 		mappings.set(prompt,answer)
 		#set button text
 		promptbuttons[i].text = prompt

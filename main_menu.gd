@@ -3,7 +3,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#loads the questions in from the file 
-	QuestionDataStructureGlobal.loadQuestions("user://questions.txt")
+	QuestionDataStructureGlobal.loadQuestions("res://test1.txt")
 
 
 	#get_tree().change_scene_to_file(path to scene)
