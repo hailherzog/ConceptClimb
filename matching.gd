@@ -12,11 +12,9 @@ func _ready() -> void:
 	answerbuttons = [$"VBoxContainer2/Answer 1",$"VBoxContainer2/Answer 2",$"VBoxContainer2/Answer 3",$"VBoxContainer2/Answer 4"]
 
 	var answerSlots = range(0,4)
+	questions = QuestionDataStructureGlobal.getQuestions(1,4)
 	#select and apply questions
-	for i in range(0,4):
-		# ABBY'S CHANGED LINE
-		# questions.append(QuestionDataStructureGlobal.getQuestion(0))
-		questions.append(QuestionDataStructureGlobal.questions[i])
+	for i in range(0,questions.size()):
 		var prompt = questions[i].prompt
 		var answer = questions[i].responces[questions[i].correctIndexs[0]]
 		mappings.set(prompt,answer)
