@@ -1,9 +1,14 @@
 extends Control
 
+var question: Question
+var answerbuttons
+var correctLocation
+signal answered(is_correct: bool)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	answerbuttons = [$PopupPanel/Control/Answer1, $PopupPanel/Control/Answer2, 
+						$PopupPanel/Control/Answer3, $PopupPanel/Control/Answer4]
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -19,18 +24,30 @@ func _on_button_quit_pressed() -> void:
 func _on_attack_pressed() -> void:
 	$Attack.disabled = true
 	
-	$fireball.show()
-	var tween = create_tween()
-	tween.tween_property($fireball, "position", Vector2(800, 684), 1.5)
-	tween.tween_callback($fireball.hide)
-	tween.tween_callback(_hit)
-	tween.tween_interval(2)
-	tween.tween_callback($fireball.show)
-	tween.tween_property($fireball, "position", Vector2(134, 684), 1.5)
-	tween.tween_callback($fireball.hide)
-	tween.tween_callback(_return_fire)
+	$PopupPanel.show()
+	while question == null :
+		question = QuestionDataStructureGlobal.getQuestion()
+	$PopupPanel/Control/Label.text = question.prompt
 	
-	await tween.finished
+	var answerSlots = range(0,4)
+	
+	
+	for i in range(0,4) :
+		var answer = question.responces[i]
+		
+		var answerLocation = answerSlots.pick_random()
+		answerSlots.erase(answerLocation)
+		answerbuttons[answerLocation].text = answer	
+		
+		if i == question.correctIndexs[0] :
+			correctLocation = answerLocation
+			
+	var correct = await answered
+	$PopupPanel.hide()
+	
+	
+	await _animation(correct)
+	
 	$Attack.disabled = false
 	
 func _hit() -> void:
@@ -39,3 +56,45 @@ func _hit() -> void:
 func _return_fire() -> void:
 	$charhp.value -= 20
 	
+func _animation(correct: bool) -> void: 
+	var tween = create_tween()
+	if correct :
+		$fireball.show()
+		tween.tween_property($fireball, "position", Vector2(800, 684), 1.5)
+		tween.tween_callback($fireball.hide)
+		tween.tween_callback(_hit)
+		tween.tween_interval(2)
+	tween.tween_property($fireball, "position", Vector2(800, 684), 0)	
+	tween.tween_callback($fireball.show)
+	tween.tween_property($fireball, "position", Vector2(134, 684), 1.5)
+	tween.tween_callback($fireball.hide)
+	tween.tween_callback(_return_fire)
+	
+	await tween.finished
+	
+func _on_answer_1_pressed() -> void:
+	if correctLocation == 0 :
+		answered.emit(true)
+	else :
+		answered.emit(false)
+
+
+func _on_answer_2_pressed() -> void:
+	if correctLocation == 1 :
+		answered.emit(true)
+	else :
+		answered.emit(false)
+
+
+func _on_answer_3_pressed() -> void:
+	if correctLocation == 2 :
+		answered.emit(true)
+	else :
+		answered.emit(false)
+
+
+func _on_answer_4_pressed() -> void:
+	if correctLocation == 3 :
+		answered.emit(true)
+	else :
+		answered.emit(false)

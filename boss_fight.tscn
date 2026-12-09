@@ -23,6 +23,16 @@ corner_radius_bottom_left = 50
 shadow_size = 5
 shadow_offset = Vector2(0, 3)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_usg22"]
+bg_color = Color(1, 0.39215687, 0.21176471, 0.8862745)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2k5v"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="Control" type="Control" unique_id=1642284749]
 layout_mode = 3
 anchors_preset = 15
@@ -97,5 +107,94 @@ position = Vector2(133.99994, 684)
 scale = Vector2(0.09208333, 0.08416672)
 texture = ExtResource("4_nq0y5")
 
+[node name="PopupPanel" type="PopupPanel" parent="." unique_id=1614355518]
+oversampling_override = 1.0
+title = "question"
+initial_position = 1
+size = Vector2i(800, 800)
+theme_override_styles/panel = SubResource("StyleBoxFlat_usg22")
+
+[node name="Control" type="Control" parent="PopupPanel" unique_id=1234143606]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 800.0
+
+[node name="Answer1" type="Button" parent="PopupPanel/Control" unique_id=1724458245]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 0
+offset_left = 75.0
+offset_top = 300.0
+offset_right = 375.0
+offset_bottom = 400.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Answer2" type="Button" parent="PopupPanel/Control" unique_id=2056259203]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 0
+offset_left = 75.0
+offset_top = 500.0
+offset_right = 375.0
+offset_bottom = 600.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Answer3" type="Button" parent="PopupPanel/Control" unique_id=18407590]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -375.0
+offset_top = 300.0
+offset_right = -75.0
+offset_bottom = 400.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Answer4" type="Button" parent="PopupPanel/Control" unique_id=435389124]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -375.0
+offset_top = 500.0
+offset_right = -75.0
+offset_bottom = 600.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Label" type="Label" parent="PopupPanel/Control" unique_id=1194592572]
+custom_maximum_size = Vector2(800, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -500.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_y2k5v")
+text = "Question"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
 [connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
 [connection signal="pressed" from="buttonQuit" to="." method="_on_button_quit_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer1" to="." method="_on_answer_1_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer2" to="." method="_on_answer_2_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer3" to="." method="_on_answer_3_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer4" to="." method="_on_answer_4_pressed"]
