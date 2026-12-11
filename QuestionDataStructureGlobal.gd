@@ -21,9 +21,27 @@ static func getQuestion(unit: int=-1,i: int=-1) -> Question:
 		print("unit count less than expected so random question selected")
 		return questions.pick_random() if i==-1 else questions[i]
 	if unit ==-1:
-		return questions.pick_random() if i==-1 else units.pick_random()[i]
-	return units[unit].pick_random() if i==-1 else units[unit][i]
-
+		return questions.pick_random() if i==-1 else questions[i]
+	if i == -1:
+		return units[unit].pick_random()
+	if i >= units[unit].size():
+		return null
+	return units[unit][i]
+	
+#returns as many questions from the unit it can up to the limit of the specified quantity or units size 
+static func getQuestions(quantity: int, unit: int =-1):
+	var options = range(0,units[unit].size()) if unit != -1 else range(0,questions.size())
+	var responce = []
+	for i in range(0,quantity):
+		if options.size() == 0:
+			return responce
+		var next = options.pick_random()
+		var question = getQuestion(unit,next)
+		if(question != null):
+			responce.append(question)
+			options.erase(next)
+	return responce
+	
 #removes a question from the array
 static func removeQuestion(question: Question)-> Question:
 	for i in questions:
@@ -36,6 +54,8 @@ static func loadQuestions(file_path):
 	if !FileAccess.file_exists(file_path):
 		print("File does not exist: ", file_path)
 		return
+	questions = []
+	units = []
 	var file = FileAccess.open(file_path, FileAccess.READ);
 	if file:
 		var nextQ:Question
@@ -55,5 +75,5 @@ static func loadQuestions(file_path):
 			#handles each question
 			nextQ = Question.new()
 			nextQ.setQuestion(text[i])
-			addQuestion(nextQ,units[unitIndex] if unitIndex!= -1 else null)
+			addQuestion(nextQ,units[unitIndex] if unitIndex!= -1 else [])
 		file.close()

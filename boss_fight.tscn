@@ -23,9 +23,6 @@ corner_radius_bottom_left = 50
 shadow_size = 5
 shadow_offset = Vector2(0, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_usg22"]
-bg_color = Color(1, 0.39215687, 0.21176471, 0.8862745)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2k5v"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -107,18 +104,30 @@ position = Vector2(133.99994, 684)
 scale = Vector2(0.09208333, 0.08416672)
 texture = ExtResource("4_nq0y5")
 
-[node name="PopupPanel" type="PopupPanel" parent="." unique_id=1614355518]
+[node name="PopupPanel" type="Window" parent="." unique_id=973805647]
+transparent_bg = true
 oversampling_override = 1.0
 title = "question"
 initial_position = 1
 size = Vector2i(800, 800)
-theme_override_styles/panel = SubResource("StyleBoxFlat_usg22")
+visible = false
+borderless = true
+transparent = true
 
 [node name="Control" type="Control" parent="PopupPanel" unique_id=1234143606]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
 offset_bottom = 800.0
+
+[node name="background" type="ColorRect" parent="PopupPanel/Control" unique_id=1353715171]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.39215687, 0.21176471, 0.87058824)
 
 [node name="Answer1" type="Button" parent="PopupPanel/Control" unique_id=1724458245]
 custom_maximum_size = Vector2(300, 100)

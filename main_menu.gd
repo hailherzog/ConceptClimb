@@ -3,16 +3,15 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#loads the questions in from the file 
-	QuestionDataStructureGlobal.loadQuestions("res://test1.txt")
-
+	pass
 
 	#get_tree().change_scene_to_file(path to scene)
 func _on_button_13_bigboss_pressed() -> void:
-	print("push big finsl")
+	get_tree().change_scene_to_file("res://boss_fight_final.tscn")
 	pass # this is the big boss button
 
 func _on_button_12_boss_3_pressed() -> void:
-	print("push boss 3")
+	get_tree().change_scene_to_file("res://boss_fight3.tscn")
 	pass # third boss button
 
 func _on_button_10_pressed() -> void:
@@ -32,7 +31,7 @@ func _on_button_11_pressed() -> void:
 	pass # top match button
 
 func _on_button_8_boss_2_pressed() -> void:
-	print("boss 2")
+	get_tree().change_scene_to_file("res://boss_fight2.tscn")
 	pass # second boss button
 	
 func _on_button_7_pressed() -> void:

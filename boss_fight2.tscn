@@ -1,0 +1,208 @@
+[gd_scene format=3 uid="uid://6pcn8uj7jwyd"]
+
+[ext_resource type="Script" uid="uid://b2ub5sisrmq40" path="res://boss_fight2.gd" id="1_jxx0w"]
+[ext_resource type="Texture2D" uid="uid://unjn0mexb5l8" path="res://characher.png" id="2_scldl"]
+[ext_resource type="Texture2D" uid="uid://coi3a2tscxe1f" path="res://enemy2.png" id="3_jxx0w"]
+[ext_resource type="Texture2D" uid="uid://b8y5w6lgpfp7u" path="res://fireball.png" id="4_ewfrf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nq0y5"]
+bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_47mo0"]
+bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2k5v"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Control" type="Control" unique_id=1642284749]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jxx0w")
+
+[node name="background" type="ColorRect" parent="." unique_id=171417043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.70980394, 0.654902, 0.81960785, 1)
+
+[node name="charhp" type="ProgressBar" parent="." unique_id=76325849]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 932.0
+offset_right = 288.0
+offset_bottom = 965.0
+value = 100.0
+
+[node name="zombiehp" type="ProgressBar" parent="." unique_id=1836260615]
+layout_mode = 0
+offset_left = 711.0
+offset_top = 930.0
+offset_right = 959.0
+offset_bottom = 963.0
+value = 100.0
+
+[node name="character" type="Sprite2D" parent="." unique_id=1778104699]
+position = Vector2(139, 712)
+texture = ExtResource("2_scldl")
+
+[node name="zombie" type="Sprite2D" parent="." unique_id=959368295]
+position = Vector2(834.89624, 746.2907)
+scale = Vector2(0.41525942, 0.39427325)
+texture = ExtResource("3_jxx0w")
+
+[node name="Attack" type="Button" parent="." unique_id=963373591]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 424.0
+offset_right = 213.0
+offset_bottom = 479.0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_nq0y5")
+text = "Attack"
+
+[node name="buttonQuit" type="Button" parent="." unique_id=1871801244]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 933.0
+offset_top = 12.0
+offset_right = 983.0
+offset_bottom = 67.0
+theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_47mo0")
+text = "X"
+
+[node name="fireball" type="Sprite2D" parent="." unique_id=1694618795]
+visible = false
+position = Vector2(133.99994, 684)
+scale = Vector2(0.09208333, 0.08416672)
+texture = ExtResource("4_ewfrf")
+
+[node name="PopupPanel" type="Window" parent="." unique_id=973805647]
+transparent_bg = true
+oversampling_override = 1.0
+title = "question"
+initial_position = 1
+size = Vector2i(800, 800)
+visible = false
+borderless = true
+transparent = true
+
+[node name="Control" type="Control" parent="PopupPanel" unique_id=1234143606]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 800.0
+
+[node name="background" type="ColorRect" parent="PopupPanel/Control" unique_id=1353715171]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.39215687, 0.21176471, 0.87058824)
+
+[node name="Answer1" type="Button" parent="PopupPanel/Control" unique_id=1724458245]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 0
+offset_left = 75.0
+offset_top = 300.0
+offset_right = 375.0
+offset_bottom = 400.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Answer2" type="Button" parent="PopupPanel/Control" unique_id=2056259203]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 0
+offset_left = 75.0
+offset_top = 500.0
+offset_right = 375.0
+offset_bottom = 600.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Answer3" type="Button" parent="PopupPanel/Control" unique_id=18407590]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -375.0
+offset_top = 300.0
+offset_right = -75.0
+offset_bottom = 400.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Answer4" type="Button" parent="PopupPanel/Control" unique_id=435389124]
+custom_maximum_size = Vector2(300, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -375.0
+offset_top = 500.0
+offset_right = -75.0
+offset_bottom = 600.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Question 1
+"
+
+[node name="Label" type="Label" parent="PopupPanel/Control" unique_id=1194592572]
+custom_maximum_size = Vector2(800, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -500.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_y2k5v")
+text = "Question"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="buttonQuit" to="." method="_on_button_quit_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer1" to="." method="_on_answer_1_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer2" to="." method="_on_answer_2_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer3" to="." method="_on_answer_3_pressed"]
+[connection signal="pressed" from="PopupPanel/Control/Answer4" to="." method="_on_answer_4_pressed"]
