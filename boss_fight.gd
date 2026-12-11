@@ -1,15 +1,17 @@
 extends Control
 
+var n = 0;
+var questions = []
 var question: Question
 var answerbuttons
 var correctLocation
-signal answered(is_correct: bool)
+signal answered(is_correct: bool, btn: Button)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	answerbuttons = [$PopupPanel/Control/Answer1, $PopupPanel/Control/Answer2, 
 						$PopupPanel/Control/Answer3, $PopupPanel/Control/Answer4]
-
+	questions = QuestionDataStructureGlobal.getQuestions(4)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -25,8 +27,10 @@ func _on_attack_pressed() -> void:
 	$Attack.disabled = true
 	
 	$PopupPanel.show()
-	while question == null :
-		question = QuestionDataStructureGlobal.getQuestion()
+	
+	question = questions[n]
+	n = n + 1
+	
 	$PopupPanel/Control/Label.text = question.prompt
 	
 	var answerSlots = range(0,4)
@@ -42,7 +46,15 @@ func _on_attack_pressed() -> void:
 		if i == question.correctIndexs[0] :
 			correctLocation = answerLocation
 			
-	var correct = await answered
+	var results = await answered
+	
+	var correct = results[0]
+	var btn = results[1]
+	
+	if correct == false:
+		btn.hide()
+		results = await answered
+		
 	$PopupPanel.hide()
 	
 	
@@ -74,27 +86,27 @@ func _animation(correct: bool) -> void:
 	
 func _on_answer_1_pressed() -> void:
 	if correctLocation == 0 :
-		answered.emit(true)
+		answered.emit(true, $PopupPanel/Control/Answer1)
 	else :
-		answered.emit(false)
+		answered.emit(false, $PopupPanel/Control/Answer1)
 
 
 func _on_answer_2_pressed() -> void:
 	if correctLocation == 1 :
-		answered.emit(true)
+		answered.emit(true, $PopupPanel/Control/Answer2)
 	else :
-		answered.emit(false)
+		answered.emit(false, $PopupPanel/Control/Answer2)
 
 
 func _on_answer_3_pressed() -> void:
 	if correctLocation == 2 :
-		answered.emit(true)
+		answered.emit(true, $PopupPanel/Control/Answer3)
 	else :
-		answered.emit(false)
+		answered.emit(false, $PopupPanel/Control/Answer3)
 
 
 func _on_answer_4_pressed() -> void:
 	if correctLocation == 3 :
-		answered.emit(true)
+		answered.emit(true, $PopupPanel/Control/Answer4)
 	else :
-		answered.emit(false)
+		answered.emit(false, $PopupPanel/Control/Answer4)

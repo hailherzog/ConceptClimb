@@ -112,6 +112,7 @@ oversampling_override = 1.0
 title = "question"
 initial_position = 1
 size = Vector2i(800, 800)
+visible = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_usg22")
 
 [node name="Control" type="Control" parent="PopupPanel" unique_id=1234143606]
