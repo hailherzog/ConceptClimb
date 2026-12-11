@@ -11,7 +11,7 @@ signal answered(is_correct: bool, btn: Button)
 func _ready() -> void:
 	answerbuttons = [$PopupPanel/Control/Answer1, $PopupPanel/Control/Answer2, 
 						$PopupPanel/Control/Answer3, $PopupPanel/Control/Answer4]
-	questions = QuestionDataStructureGlobal.getQuestions(4)
+	questions = QuestionDataStructureGlobal.getQuestions(4, 0)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -36,7 +36,7 @@ func _on_attack_pressed() -> void:
 	var answerSlots = range(0,4)
 	
 	
-	for i in range(0,4) :
+	for i in range(0, 4) :
 		var answer = question.responces[i]
 		
 		var answerLocation = answerSlots.pick_random()
@@ -56,17 +56,24 @@ func _on_attack_pressed() -> void:
 		results = await answered
 		
 	$PopupPanel.hide()
-	
+	btn.show()
 	
 	await _animation(correct)
 	
 	$Attack.disabled = false
 	
 func _hit() -> void:
-	$zombiehp.value -= 20
+	$zombiehp.value -= 33.4
+	if $zombiehp.value == 0 :
+		#put go to win screen here
+		get_tree().change_scene_to_file("res://main_menu.tscn")
+		
 	
 func _return_fire() -> void:
-	$charhp.value -= 20
+	$charhp.value -= 25
+	if $charhp.value == 0 :
+		#put go to lose screen here
+		get_tree().change_scene_to_file("res://main_menu.tscn")
 	
 func _animation(correct: bool) -> void: 
 	var tween = create_tween()
