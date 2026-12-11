@@ -74,7 +74,7 @@ custom_minimum_size = Vector2(225, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
-text = "Options"
+text = "Load Questions"
 
 [node name="Quit" type="Button" parent="Options" unique_id=494196880]
 custom_minimum_size = Vector2(150, 50)
