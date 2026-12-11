@@ -23,5 +23,5 @@ func _on_start_pressed() -> void:
 
 func _on_options_pressed() -> void:
 	print("Options button pressed")
-	QuestionDataStructureGlobal.loadQuestions("res://test1.txt")
+	QuestionDataStructureGlobal.loadQuestions("user://questions.txt")
 	questionsLoaded = true
