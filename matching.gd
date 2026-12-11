@@ -6,13 +6,14 @@ var questions = []
 var promptbuttons 
 var answerbuttons 
 var mappings = {}
+var unit = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	promptbuttons = [$"VBoxContainer/Question 1",$"VBoxContainer/Question 2",$"VBoxContainer/Question 3",$"VBoxContainer/Question 4"]
 	answerbuttons = [$"VBoxContainer2/Answer 1",$"VBoxContainer2/Answer 2",$"VBoxContainer2/Answer 3",$"VBoxContainer2/Answer 4"]
 
 	var answerSlots = range(0,4)
-	questions = QuestionDataStructureGlobal.getQuestions(4,1)
+	questions = QuestionDataStructureGlobal.getQuestions(4,unit)
 	#select and apply questions
 	for i in range(0,questions.size()):
 		var prompt = questions[i].prompt
@@ -27,9 +28,9 @@ func _ready() -> void:
 		answerbuttons[answerLocation].text = answer
 		
 	for i in range(questions.size(),4):
-		answerbuttons[i].visible = false
-	for i in answerSlots:
 		promptbuttons[i].visible = false
+	for i in answerSlots:
+		answerbuttons[i].visible = false
 
 func _on_button_quit_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
