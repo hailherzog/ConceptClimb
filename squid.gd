@@ -55,6 +55,7 @@ func set_question() -> void:
 	fourthAns.text = resp[3]
 	
 func is_wrong() -> void: 
+	
 	#make anamation
 	pass
 
@@ -113,3 +114,10 @@ func _on_buttonsubmit_pressed() -> void:
 		else: 
 			is_wrong()
 	pass # Replace with function body.
+	
+	
+func _animation() -> void: 
+	var tween = create_tween()
+
+	tween.tween_property($CharacterBody2D/CollisionShape2D/Sprite2D, "position", Vector2(800, 684), 1.5)
+	
