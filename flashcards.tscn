@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://euyt7ge41vdj"]
 
-[ext_resource type="Script" uid="uid://nbcqnbj8dcaf" path="res://study_scene.gd" id="1_e3y3y"]
+[ext_resource type="Script" uid="uid://nbcqnbj8dcaf" path="res://flashcards.gd" id="1_e3y3y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3y3y"]
 bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
@@ -68,23 +68,6 @@ offset_right = 515.0
 offset_bottom = 724.0
 color = Color(1, 0.9098039, 1, 1)
 
-[node name="question" type="Label" parent="question_background" unique_id=1368341631]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -66.0
-offset_top = -24.25
-offset_right = 66.0
-offset_bottom = 24.25
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-text = "Question"
-
 [node name="buttonQuit" type="Button" parent="." unique_id=549164939]
 custom_minimum_size = Vector2(100, 100)
 offset_left = 882.0
@@ -95,6 +78,22 @@ theme_override_colors/font_focus_color = Color(0.20784314, 0.40784314, 0.5019608
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_e3y3y")
 text = "X"
+
+[node name="question" type="Label" parent="." unique_id=1368341631]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 315.0
+offset_top = 616.75
+offset_right = 447.0
+offset_bottom = 665.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Question"
 
 [connection signal="pressed" from="reveal_answer" to="." method="_on_reveal_answer_pressed"]
 [connection signal="pressed" from="move_right" to="." method="_on_move_right_pressed"]
