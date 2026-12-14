@@ -7,7 +7,6 @@ var dcomp: Array = []
 @onready var secAns: Label = $ans2
 @onready var thirdAns: Label = $ans3
 @onready var fourthAns: Label = $ans4
-var unit = 1
 var CurrentQuestion: Question
 var currentIndex = null 
 var i: int = 0
@@ -56,29 +55,27 @@ func set_question() -> void:
 	fourthAns.text = resp[3]
 	
 func is_wrong() -> void: 
-	$CharacterBody2D.die();
-	await get_tree().create_timer(1.5).timeout
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	
 	#make anamation
 	pass
 
 func is_right() -> void: 
 	set_question();
 	if i == 1:
-		firstAns.visible = false
-		
+		dcomp[index] = firstAns
+		index +1
 	elif i==2:
-		secAns.visible = false
+		dcomp[index] = secAns
+		index + 1
 	elif i==3:
-		thirdAns.visible = false
+		dcomp[index] = thirdAns
+		index + 1
 	elif i==4:
-		fourthAns.visible = false
-	index +=1
+		dcomp[index] = fourthAns
+		index+1
 	if index == 4:
 		get_tree().change_scene_to_file("res://main_menu.tscn")
-	else:
-		set_question();
-	
+		
 	#s
 	pass
 
@@ -90,8 +87,7 @@ func _on_button_quit_pressed() -> void:
 
 func _on_buttonsubmit_pressed() -> void:
 	
-	var x = $CharacterBody2D.position.x;
-	
+	var x = position.x
 	
 	if x < 220:
 		if 0 in CurrentQuestion.correctIndexs:
@@ -105,7 +101,7 @@ func _on_buttonsubmit_pressed() -> void:
 			is_right()
 		else: 
 			is_wrong()
-	elif x > 474 && x < 725:
+	elif x < 474 && x > 725:
 		if 2 in CurrentQuestion.correctIndexs:
 			i=3
 			is_right()
@@ -120,4 +116,8 @@ func _on_buttonsubmit_pressed() -> void:
 	pass # Replace with function body.
 	
 	
+func _animation() -> void: 
+	var tween = create_tween()
+
+	tween.tween_property($CharacterBody2D/CollisionShape2D/Sprite2D, "position", Vector2(800, 684), 1.5)
 	
