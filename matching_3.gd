@@ -7,6 +7,7 @@ var promptbuttons
 var answerbuttons 
 var mappings = {}
 var unit = -1
+var correct = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	promptbuttons = [$"VBoxContainer/Question 1",$"VBoxContainer/Question 2",$"VBoxContainer/Question 3",$"VBoxContainer/Question 4"]
@@ -29,6 +30,7 @@ func _ready() -> void:
 		
 	for i in range(questions.size(),4):
 		promptbuttons[i].visible = false
+		correct+=1
 	for i in answerSlots:
 		answerbuttons[i].visible = false
 
@@ -95,6 +97,9 @@ func _check(button: Button) -> void:
 		if mappings[first.text]==second.text:
 			first.visible = false
 			second.visible = false
+			correct+=1
+			if correct>=4:
+				get_tree().change_scene_to_file("res://WinnerWinnerChickenDinner.tscn")
 		else:
 			first.modulate = Color.WHITE
 			second.modulate = Color.WHITE
