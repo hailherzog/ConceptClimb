@@ -43,6 +43,11 @@ func set_question() -> void:
 	if currentIndex == null: 
 		currentIndex = 0
 		CurrentQuestion = quest[currentIndex]
+		var resp = CurrentQuestion.responces
+		firstAns.text = resp[0]
+		secAns.text = resp[1]
+		thirdAns.text = resp[2]
+		fourthAns.text = resp[3]
 	else :
 		currentIndex += 1
 		if currentIndex == quest.size() - 1: 
@@ -51,11 +56,7 @@ func set_question() -> void:
 			return
 		CurrentQuestion = quest[currentIndex]
 	AskingQuestion.text = CurrentQuestion.prompt
-	var resp = CurrentQuestion.responces
-	firstAns.text = resp[0]
-	secAns.text = resp[1]
-	thirdAns.text = resp[2]
-	fourthAns.text = resp[3]
+	
 	
 func is_wrong() -> void: 
 	$CharacterBody2D.die();

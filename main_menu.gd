@@ -68,9 +68,9 @@ func _on_button_4_boss_1_pressed() -> void:
 	pass # first boss button
 
 func _on_button_2_pressed() -> void:
-	if GameState.un > 1:
-		GameState.selected_button = "button1"
-		get_tree().change_scene_to_file("res://squid_interlude.tscn")
+	#if GameState.un > 1:
+	GameState.selected_button = "button1"
+	get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # bottom squid button
 	
 func _on_button_1_bottom_pressed() -> void:
