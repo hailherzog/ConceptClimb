@@ -43,11 +43,6 @@ func set_question() -> void:
 	if currentIndex == null: 
 		currentIndex = 0
 		CurrentQuestion = quest[currentIndex]
-		var resp = CurrentQuestion.responces
-		firstAns.text = resp[0]
-		secAns.text = resp[1]
-		thirdAns.text = resp[2]
-		fourthAns.text = resp[3]
 	else :
 		currentIndex += 1
 		if currentIndex == quest.size() - 1: 
@@ -56,7 +51,11 @@ func set_question() -> void:
 			return
 		CurrentQuestion = quest[currentIndex]
 	AskingQuestion.text = CurrentQuestion.prompt
-	
+	var resp = CurrentQuestion.responces
+	firstAns.text = resp[0]
+	secAns.text = resp[1]
+	thirdAns.text = resp[2]
+	fourthAns.text = resp[3]
 	
 func is_wrong() -> void: 
 	$CharacterBody2D.die();
@@ -67,17 +66,7 @@ func is_wrong() -> void:
 
 func is_right() -> void: 
 	
-	if i == 1:
-		firstAns.visible = false
-		
-	elif i==2:
-		secAns.visible = false
-		
-	elif i==3:
-		thirdAns.visible = false
-		
-	elif i==4:
-		fourthAns.visible = false
+	
 	check+= 1
 		
 	if check == 4:
@@ -86,6 +75,7 @@ func is_right() -> void:
 		set_question();
 	#s
 	pass
+
 
 func _on_button_quit_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
