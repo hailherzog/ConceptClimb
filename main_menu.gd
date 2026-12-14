@@ -13,7 +13,10 @@ func _on_button_13_bigboss_pressed() -> void:
 	pass # this is the big boss button
 
 func _on_button_12_boss_3_pressed() -> void:
-	if GameState.un > 10||GameState.devmode:
+	
+	
+	if GameState.un > 10 || GameState.devmode:
+		print("got inside")
 		GameState.selected_button = "button3"
 		get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # third boss button
@@ -68,10 +71,10 @@ func _on_button_4_boss_1_pressed() -> void:
 	pass # first boss button
 
 func _on_button_2_pressed() -> void:
-	#if GameState.un > 1||GameState.devmode:
-	GameState.selected_button = "button1"
-	get_tree().change_scene_to_file("res://squid_interlude.tscn")
-	pass # bottom squid button
+	if GameState.un > 1||GameState.devmode:
+		GameState.selected_button = "button1"
+		get_tree().change_scene_to_file("res://squid_interlude.tscn")
+
 	
 func _on_button_1_bottom_pressed() -> void:
 	if GameState.un > 0||GameState.devmode:

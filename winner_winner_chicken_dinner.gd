@@ -3,7 +3,13 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	GameState.un += 1
+	var temp: int = GameState.un + 1
+	if temp == 10:
+		GameState.un = 10
+	elif temp == 11:
+		GameState.un = 11
+	else:
+		GameState.un += 1
 	_draw()
 	pass # Replace with function body.
 func _draw() -> void:

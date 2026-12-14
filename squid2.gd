@@ -66,18 +66,7 @@ func is_wrong() -> void:
 
 func is_right() -> void: 
 	
-	if i == 1:
-		firstAns.visible = false
-		
-	elif i==2:
-		secAns.visible = false
-		
-	elif i==3:
-		thirdAns.visible = false
-		
-	elif i==4:
-		fourthAns.visible = false
-		
+	
 	check+= 1
 		
 	if check == 4:
