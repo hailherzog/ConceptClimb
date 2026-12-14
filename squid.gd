@@ -91,7 +91,7 @@ func _on_button_quit_pressed() -> void:
 
 func _on_buttonsubmit_pressed() -> void:
 	
-	var x = $CharacterBody2D.position.x
+	var x = $CharacterBody2D.position.x+98
 	
 	if x < 220:
 		if 0 in CurrentQuestion.correctIndexs:
