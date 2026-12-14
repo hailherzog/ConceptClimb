@@ -13,7 +13,7 @@ func _ready() -> void:
 		for question in unit:
 			quest.append(question)
 	AskingQuestion.text = quest[0].prompt
-	location_text.text = "You are on question 1 of %d" % [quest.size() - 1]
+	location_text.text = "You are on question 1 of %d" % [quest.size()]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -22,13 +22,13 @@ func _process(delta: float) -> void:
 func update_question() -> void:
 	reveal.text = "Reveal Answer"
 	AskingQuestion.text = quest[currentIndex].prompt
-	location_text.text = "You are on question %d of %d" % [currentIndex + 1, quest.size() - 1]
+	location_text.text = "You are on question %d of %d" % [currentIndex + 1, quest.size()]
 
 func _on_reveal_answer_pressed() -> void:
 	reveal.text = quest[currentIndex].responces[quest[currentIndex].correctIndexs[0]]
 
 func _on_move_right_pressed() -> void:
-	if (currentIndex + 1 < quest.size() - 1) :
+	if (currentIndex + 1 < quest.size()) :
 		currentIndex = currentIndex + 1
 		update_question()
 	pass # Replace with function body.
