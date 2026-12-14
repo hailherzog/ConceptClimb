@@ -2,7 +2,7 @@ extends Node
 
 
 var questionsLoaded = false 
-var devmode = true
+var devmode = false
 var selected_button = ""
 
 var un: int = 0
