@@ -12,9 +12,9 @@ var currentIndex = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_draw()
-	for question in QuestionDataStructureGlobal.questions:
+	quest.clear()
+	for question in QuestionDataStructureGlobal.units[0]:
 		quest.append(question)
-		print(question)
 	set_question()
 	pass # Replace with function body.
 
@@ -28,7 +28,8 @@ func set_question() -> void:
 		CurrentQuestion = quest[currentIndex]
 	else :
 		currentIndex += 1
-		if currentIndex == quest.size() - 1: 
+		if currentIndex == quest.size(): 
+			quest.clear()
 			get_tree().change_scene_to_file("res://main_menu.tscn")
 			return
 		CurrentQuestion = quest[currentIndex]
