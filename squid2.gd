@@ -65,7 +65,7 @@ func is_wrong() -> void:
 	pass
 
 func is_right() -> void: 
-	set_question();
+	
 	if i == 1:
 		firstAns.visible = false
 		

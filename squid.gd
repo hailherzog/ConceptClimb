@@ -42,6 +42,7 @@ func set_question() -> void:
 		CurrentQuestion = quest[currentIndex]
 	else :
 		currentIndex += 1
+		print(currentIndex)
 		if currentIndex == quest.size(): 
 			quest.clear()
 			get_tree().change_scene_to_file("res://main_menu.tscn")
@@ -62,7 +63,7 @@ func is_wrong() -> void:
 	pass
 
 func is_right() -> void: 
-	set_question();
+	
 	if i == 1:
 		firstAns.visible = false
 		
