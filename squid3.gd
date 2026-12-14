@@ -45,7 +45,7 @@ func set_question() -> void:
 		CurrentQuestion = quest[currentIndex]
 	else :
 		currentIndex += 1
-		if currentIndex == quest.size(): 
+		if currentIndex == quest.size() - 1: 
 			quest.clear()
 			get_tree().change_scene_to_file("res://main_menu.tscn")
 			return

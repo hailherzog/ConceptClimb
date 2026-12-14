@@ -19,7 +19,7 @@ func _ready() -> void:
 	var index = 0
 	if QuestionDataStructureGlobal.units.size() > 0:
 		index = 1
-	for question in QuestionDataStructureGlobal.units[index]:
+	for question in QuestionDataStructureGlobal.units[1]:
 		quest.append(question)
 	set_question()
 	pass # Replace with function body.
