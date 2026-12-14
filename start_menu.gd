@@ -21,5 +21,5 @@ func _on_start_pressed() -> void:
 
 func _on_options_pressed() -> void:
 	print("Options button pressed")
-	QuestionDataStructureGlobal.loadQuestions("res://questions.txt")
+	QuestionDataStructureGlobal.loadQuestions("user://questions.txt")
 	GameState.questionsLoaded = true
