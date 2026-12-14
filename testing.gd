@@ -5,6 +5,8 @@ extends Node
 func _ready() -> void:
 	pass
 	print("---------testing--------------")
+	#test question input
+	
 	#test match
 	
 	#test wisards
