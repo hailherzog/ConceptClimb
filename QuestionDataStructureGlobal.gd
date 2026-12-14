@@ -60,7 +60,7 @@ static func loadQuestions(file_path):
 	if file:
 		var nextQ:Question
 		var unitIndex = -1
-		var text = file.get_as_text().rsplit("\n",true)
+		var text = file.get_as_text().rsplit("\n",false)
 		#handles each line
 		for i in text.size():
 			#handle comment lines
