@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://euyt7ge41vdj"]
 
-[ext_resource type="Script" uid="uid://nbcqnbj8dcaf" path="res://study_scene.gd" id="1_e3y3y"]
+[ext_resource type="Script" uid="uid://bdqb4cnv0jnkd" path="res://flashcards.gd" id="1_m2pkc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3y3y"]
 bg_color = Color(0.6741781, 0.4892571, 0.9347867, 1)
@@ -12,7 +12,7 @@ shadow_size = 5
 shadow_offset = Vector2(0, 3)
 
 [node name="study_scene" type="Node2D" unique_id=1990409757]
-script = ExtResource("1_e3y3y")
+script = ExtResource("1_m2pkc")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=165120645]
 offset_left = -13.0
@@ -61,24 +61,16 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 40
 text = "You are on question # of #"
 
-[node name="question_background" type="ColorRect" parent="." unique_id=831113880]
-offset_left = 247.0
-offset_top = 558.0
-offset_right = 515.0
-offset_bottom = 724.0
-color = Color(1, 0.9098039, 1, 1)
-
-[node name="question" type="Label" parent="question_background" unique_id=1368341631]
-layout_mode = 1
+[node name="AskingQuestion" type="Label" parent="." unique_id=1368341631]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -66.0
-offset_top = -24.25
-offset_right = 66.0
-offset_bottom = 24.25
+offset_left = 315.0
+offset_top = 616.75
+offset_right = 447.0
+offset_bottom = 665.25
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)

@@ -12,7 +12,8 @@ var currentIndex = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_draw()
-	for question in QuestionDataStructureGlobal.questions:
+	quest.clear()
+	for question in QuestionDataStructureGlobal.units[0]:
 		quest.append(question)
 		print(question)
 	set_question()

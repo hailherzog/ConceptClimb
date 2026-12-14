@@ -67,3 +67,4 @@ text = "     Quiz     "
 
 [connection signal="pressed" from="HBoxContainer/buttonMenu" to="." method="_on_button_menu_pressed"]
 [connection signal="pressed" from="HBoxContainer/buttonQuit" to="." method="_on_button_quit_pressed"]
+[connection signal="pressed" from="HBoxContainer/buttonQiz" to="." method="_on_button_qiz_pressed"]
