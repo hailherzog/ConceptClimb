@@ -78,7 +78,7 @@ func is_right() -> void:
 	check+= 1
 		
 	if check == 4:
-		get_tree().change_scene_to_file("res://main_menu.tscn")
+		get_tree().change_scene_to_file("res://WinnerWinnerChickenDinner.tscn")
 	else:
 		set_question();
 	#s

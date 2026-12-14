@@ -66,7 +66,7 @@ func _hit() -> void:
 	$zombiehp.value -= 14.5
 	if $zombiehp.value == 0 :
 		#put go to win screen here
-		get_tree().change_scene_to_file("res://main_menu.tscn")
+		get_tree().change_scene_to_file("res://WinnerWinnerChickenDinner.tscn")
 		
 	
 func _return_fire() -> void:
