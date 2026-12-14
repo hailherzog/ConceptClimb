@@ -27,10 +27,8 @@ offset_top = 710.0
 offset_right = 841.0
 offset_bottom = 947.0
 theme_override_font_sizes/font_size = 19
-text = "This is to help you study for the different mini-games. The flash cards
-will have questions and when you reveal answer it will show you the
-correct correlating question. The quiz function will have multiple
-choice questions that you can go through with immediate feedback."
+text = "This is to help you study for the different mini-games. The flash cards will have questions and when you reveal answer it will show you the correct correlating question. This allows immediate feedback for learning."
+autowrap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1676330243]
 layout_mode = 0
