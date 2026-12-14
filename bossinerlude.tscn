@@ -27,12 +27,8 @@ offset_top = 710.0
 offset_right = 841.0
 offset_bottom = 947.0
 theme_override_font_sizes/font_size = 19
-text = "In this mini-game you will be moving your avatar onto a pane of glass 
-that has a corresponding answer. If you go on the wrong pane of 
-glass and click the sibmit button your character will fall through the 
-glass. Then you will have to try again because that indicated you lost
-the game. You will then be prompted to start again or return to the
-main menu. "
+text = "In this boss fight you will be answering question from throughout the unit. Hit the attack button to attack the enemy. You will then answer a question. You get 2 attempts at each question, if you get the question wrong you miss your attack. You can only get one question wrong or you will lose the boss fight. "
+autowrap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1676330243]
 layout_mode = 0
