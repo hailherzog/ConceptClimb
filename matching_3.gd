@@ -6,7 +6,7 @@ var questions = []
 var promptbuttons 
 var answerbuttons 
 var mappings = {}
-var unit = -1
+var unit = 2
 var correct = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
