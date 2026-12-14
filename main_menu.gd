@@ -7,11 +7,13 @@ func _ready() -> void:
 
 	#get_tree().change_scene_to_file(path to scene)
 func _on_button_13_bigboss_pressed() -> void:
-	get_tree().change_scene_to_file("res://boss_fight_final.tscn")
+	GameState.selected_button = "button4"
+	get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # this is the big boss button
 
 func _on_button_12_boss_3_pressed() -> void:
-	get_tree().change_scene_to_file("res://boss_fight3.tscn")
+	GameState.selected_button = "button3"
+	get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # third boss button
 
 func _on_button_10_pressed() -> void:
@@ -31,7 +33,8 @@ func _on_button_11_pressed() -> void:
 	pass # top match button
 
 func _on_button_8_boss_2_pressed() -> void:
-	get_tree().change_scene_to_file("res://boss_fight2.tscn")
+	GameState.selected_button = "button2"
+	get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # second boss button
 	
 func _on_button_7_pressed() -> void:
@@ -50,7 +53,8 @@ func _on_button_5_pressed() -> void:
 	pass # middle match button
 
 func _on_button_4_boss_1_pressed() -> void:
-	get_tree().change_scene_to_file("res://boss_fight.tscn")
+	GameState.selected_button = "button1"
+	get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # first boss button
 
 func _on_button_2_pressed() -> void:
