@@ -87,9 +87,13 @@ func _on_answer_4_pressed() -> void:
 	
 func _check(button: Button) -> void:
 	if promptbuttons.find(button)!=-1:
+		if first != null:
+			first.modulate = Color.WHITE
 		first = button
 		first.modulate = Color.CHARTREUSE
 	else:
+		if second != null:
+			second.modulate = Color.WHITE
 		second = button
 		second.modulate = Color.CHARTREUSE
 	
