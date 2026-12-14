@@ -7,65 +7,76 @@ func _ready() -> void:
 
 	#get_tree().change_scene_to_file(path to scene)
 func _on_button_13_bigboss_pressed() -> void:
-	GameState.selected_button = "button4"
-	get_tree().change_scene_to_file("res://bossinerlude.tscn")
+	if GameState.un > 11:
+		GameState.selected_button = "button4"
+		get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # this is the big boss button
 
 func _on_button_12_boss_3_pressed() -> void:
-	GameState.selected_button = "button3"
-	get_tree().change_scene_to_file("res://bossinerlude.tscn")
+	if GameState.un > 10:
+		GameState.selected_button = "button3"
+		get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # third boss button
 
 func _on_button_10_pressed() -> void:
-	GameState.selected_button = "button3"
-	get_tree().change_scene_to_file("res://squid_interlude.tscn")
+	if GameState.un > 9:
+		GameState.selected_button = "button3"
+		get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # top squid button
 	
 func _on_button_9_pressed() -> void:
-	GameState.selected_button = "button3"
-	get_tree().change_scene_to_file("res://wizard_interlude.tscn")
+	if GameState.un > 8:
+		GameState.selected_button = "button3"
+		get_tree().change_scene_to_file("res://wizard_interlude.tscn")
 	pass # top wizard button
 	
 func _on_button_11_pressed() -> void:
-	GameState.selected_button = "button3"
-	get_tree().change_scene_to_file("res://matching_interlude.tscn")
+	if GameState.un > 7:
+		GameState.selected_button = "button3"
+		get_tree().change_scene_to_file("res://matching_interlude.tscn")
 	
 	pass # top match button
 
 func _on_button_8_boss_2_pressed() -> void:
-	GameState.selected_button = "button2"
-	get_tree().change_scene_to_file("res://bossinerlude.tscn")
+	if GameState.un > 6:
+		GameState.selected_button = "button2"
+		get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # second boss button
 	
 func _on_button_7_pressed() -> void:
-	GameState.selected_button = "button2"
-	get_tree().change_scene_to_file("res://squid_interlude.tscn")
+	if GameState.un > 5:
+		GameState.selected_button = "button2"
+		get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # middle squid button
 	
 func _on_button_6_pressed() -> void:
-	GameState.selected_button = "button2"
-	get_tree().change_scene_to_file("res://wizard_interlude.tscn")
+	if GameState.un > 4:
+		GameState.selected_button = "button2"
+		get_tree().change_scene_to_file("res://wizard_interlude.tscn")
 	pass # middle wizard button
 	
 func _on_button_5_pressed() -> void:
-	GameState.selected_button = "button2"
-	get_tree().change_scene_to_file("res://matching_interlude.tscn")
+	if GameState.un > 3:
+		GameState.selected_button = "button2"
+		get_tree().change_scene_to_file("res://matching_interlude.tscn")
 	pass # middle match button
 
 func _on_button_4_boss_1_pressed() -> void:
-	GameState.selected_button = "button1"
-	get_tree().change_scene_to_file("res://bossinerlude.tscn")
+	if GameState.un > 2:
+		GameState.selected_button = "button1"
+		get_tree().change_scene_to_file("res://bossinerlude.tscn")
 	pass # first boss button
 
 func _on_button_2_pressed() -> void:
-	if GameState.un > 0:
-		GameState.selected_button = "button1"
-		get_tree().change_scene_to_file("res://squid_interlude.tscn")
+	#if GameState.un > 1:
+	GameState.selected_button = "button1"
+	get_tree().change_scene_to_file("res://squid_interlude.tscn")
 	pass # bottom squid button
 	
 func _on_button_1_bottom_pressed() -> void:
-	GameState.selected_button = "button1"
-	get_tree().change_scene_to_file("res://wizard_interlude.tscn")
+	if GameState.un > 0:
+		GameState.selected_button = "button1"
+		get_tree().change_scene_to_file("res://wizard_interlude.tscn")
 	pass # bottom wizard button
 
 func _on_button_3_pressed() -> void:

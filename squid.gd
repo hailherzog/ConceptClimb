@@ -40,20 +40,19 @@ func set_question() -> void:
 	if currentIndex == null: 
 		currentIndex = 0
 		CurrentQuestion = quest[currentIndex]
+		var resp = CurrentQuestion.responces
+		firstAns.text = resp[0]
+		secAns.text = resp[1]
+		thirdAns.text = resp[2]
+		fourthAns.text = resp[3]
 	else :
 		currentIndex += 1
-		#print(currentIndex)
-		if currentIndex == quest.size(): 
+		if currentIndex == quest.size() - 1: 
 			quest.clear()
 			get_tree().change_scene_to_file("res://main_menu.tscn")
 			return
 		CurrentQuestion = quest[currentIndex]
 	AskingQuestion.text = CurrentQuestion.prompt
-	var resp = CurrentQuestion.responces
-	firstAns.text = resp[0]
-	secAns.text = resp[1]
-	thirdAns.text = resp[2]
-	fourthAns.text = resp[3]
 	
 func is_wrong() -> void: 
 	$CharacterBody2D.die();
